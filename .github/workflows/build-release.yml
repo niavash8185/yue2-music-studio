@@ -453,7 +453,7 @@ jobs:
   # ================= macOS Metal =================
   macos:
     name: macOS Metal (arm64)
-    runs-on: macos-14
+    runs-on: macos-15
     if: github.event_name != 'workflow_dispatch' || inputs.mac
     steps:
       - name: Checkout repository
