@@ -176,7 +176,10 @@ jobs:
           $cudaArchFlag = @()
           
           # Use forward slashes to prevent PowerShell's trailing backslash from escaping the implicit closing quote
-          $cudaRootFlag = @("-DCUDAToolkit_ROOT=$($env:CUDA_PATH.Replace('\', '/'))")
+         $cudaRootFlag = @()
+if (-not $noCuda -and -not [string]::IsNullOrEmpty($env:CUDA_PATH)) {
+    $cudaRootFlag = @("-DCUDAToolkit_ROOT=$($env:CUDA_PATH.Replace('\', '/'))")
+}
           
           if ($noCuda) {
             $engineCuda = @("-DENGINE_ENABLE_CUDA=OFF", "-DENGINE_ENABLE_CUDA_GRAPHS=OFF")
